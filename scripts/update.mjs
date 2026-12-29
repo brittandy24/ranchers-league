@@ -1,7 +1,7 @@
 // Weekly job: pull the league from ESPN and write site/data/league.json.
 // Needs env: LEAGUE_ID, and for private leagues ESPN_S2 + ESPN_SWID.
 import { createRequire } from 'node:module';
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 const require = createRequire(import.meta.url);
 const { buildLeague } = require('./build-core.js');
 
@@ -27,8 +27,21 @@ async function get(url, headers = {}) {
   }
 }
 
-const data = await buildLeague({ leagueId, season, get, log: (m) => console.log(m) });
+const archiveUrl = new URL('../site/data/archive.json', import.meta.url);
+const archive = existsSync(archiveUrl) ? JSON.parse(readFileSync(archiveUrl, 'utf8')) : { managers: {}, players: {}, seasons: {} };
+const data = await buildLeague({ leagueId, season, get, log: (m) => console.log(m), archive });
+// Save every finished season so it never has to be fetched again
+let archived = false;
+for (const [yr, s] of Object.entries(data.seasons)) {
+  const done = Number(yr) < season || (!s.active && s.latestWeek >= s.finalWeek);
+  if (done && !archive.seasons[yr]) { archive.seasons[yr] = s; archived = true; console.log(`Archived season ${yr}`); }
+}
+if (archived) {
+  Object.assign(archive.managers, data.managers);
+  for (const [id, p] of Object.entries(data.players)) archive.players[id] = p;
+}
 mkdirSync(new URL('../site/data/', import.meta.url), { recursive: true });
 writeFileSync(new URL('../site/data/league.json', import.meta.url), JSON.stringify(data));
+if (archived) writeFileSync(archiveUrl, JSON.stringify(archive));
 const s = data.seasons[season];
 console.log(`Done: ${data.league.name} — seasons ${data.league.seasons.join(', ')}; ${season} through week ${s.latestWeek}.`);
