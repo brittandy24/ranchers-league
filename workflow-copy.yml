@@ -1,0 +1,54 @@
+name: Update league site
+
+on:
+  schedule:
+    # Every Tuesday at 11:00 UTC (4–5 AM Mountain), after Monday Night Football is final.
+    - cron: '0 11 * * 2'
+  workflow_dispatch: {}   # adds a "Run workflow" button for manual refreshes
+  push:
+    branches: [main]
+    paths: ['site/**', 'scripts/**']
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Pull latest data from ESPN
+        env:
+          LEAGUE_ID: ${{ vars.LEAGUE_ID || '792131649' }}
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          ESPN_SWID: ${{ secrets.ESPN_SWID }}
+        run: node scripts/update.mjs
+      - name: Save the new data to the repository
+        run: |
+          git config user.name "league-bot"
+          git config user.email "league-bot@users.noreply.github.com"
+          git add site/data/league.json
+          git diff --cached --quiet || git commit -m "Weekly ESPN update"
+          git push || echo "Nothing to push"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
