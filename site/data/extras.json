@@ -1,0 +1,209 @@
+{
+  "_help": "Hand-edited league content. ESPN data is pulled automatically; everything in this file is yours to fill in. Leave a field as empty text if you don't want it shown.",
+  "tagline": "Constitution & Record Book",
+  "established": "2025",
+  "siteOwner": "Britton Anderson",
+  "managerAliases": {},
+  "removedManagers": [
+    "Dexter Snell"
+  ],
+  "managers": {
+    "Britton Anderson": {
+      "motto": "",
+      "favoriteTeam": "",
+      "hypeSong": "",
+      "rival": "",
+      "bio": "Britton Anderson owns the highest score in league history, 190.96 in week 1 of 2026, and he's the only manager with two of the top five scores ever. He's one of three managers to make the playoffs in both seasons, as the 4 seed both times, and he scored the third-most points in the league in 2026. Three trades in the first five weeks of 2026 brought in De'Von Achane, Brock Purdy and Ashton Jeanty. He's a perfect 3-0 against the reigning champ and 3-0 against Boston, but Evan has had his number at 1-4. The only thing missing is a playoff win in the winners' bracket. Player type: boom or bust. When Britton's team hits, nobody in the league can match it. The goal now is making it hit in December.",
+      "photo": "img/managers/britton-anderson.jpg",
+      "notes": [
+        "Holds the highest score in league history (190.96, 2026 week 1).",
+        "The only manager with two of the top five scores ever.",
+        "Undefeated against the reigning champion (3-0)."
+      ]
+    },
+    "Boston Anderson": {
+      "motto": "",
+      "favoriteTeam": "",
+      "hypeSong": "",
+      "rival": "",
+      "bio": "Boston Anderson is the most active manager in the league by a mile: 92 roster moves and eight trades in two seasons. In 2025 the grind paid off. He snuck into the playoffs as the 6 seed at 6-7, upset the 3 seed in the first round, and finished third, the best finish of any current manager besides Jackson. In 2026 the same 6-7 record wasn't enough, and he missed the playoffs as the 7 seed. Johnny and Britton have both gone 3-0 against him, the two worst head-to-head records he's got. He also once named his team a single period. Player type: waiver-wire grinder. Boston will outwork everyone on the wire. He just needs the results to match the effort.",
+      "photo": "img/managers/boston-anderson.jpg",
+      "notes": [
+        "Most roster moves in league history (92).",
+        "Lowest seed to win a playoff game (6 seed, 2025).",
+        "0-3 against both Johnny and Britton."
+      ]
+    },
+    "Hayden Anderson": {
+      "motto": "",
+      "favoriteTeam": "",
+      "hypeSong": "",
+      "rival": "",
+      "bio": "Hayden Anderson has the strangest résumé in the league. In 2025 he scored the second-most points of anyone and still went 5-8 and finished dead last, the only manager to do both in the same season. He also owns the lowest score in league history: 45.90 in week 7 of 2026, which happened to come against Evan's 181.78 for the biggest blowout ever. Then he turned it around, going 7-6 in 2026 to grab the final playoff spot as the 6 seed. He's never made a trade and made only three roster moves all of 2026. Player type: high ceiling, trapdoor floor. When Hayden's team shows up it can beat anybody. The trick is getting it to show up every week.",
+      "photo": "img/managers/hayden-anderson.jpg",
+      "notes": [
+        "Lowest score in league history (45.90, 2026 week 7).",
+        "Scored the second-most points in 2025 and still finished last.",
+        "Has never made a trade."
+      ]
+    },
+    "Jackson Anderson": {
+      "motto": "",
+      "favoriteTeam": "",
+      "hypeSong": "",
+      "rival": "",
+      "bio": "Jackson Anderson holds the one distinction everyone else in the league is chasing: he's the only champion The Ranchers have ever crowned. His 2025 title run was wire to wire. He went 9-4 as the #1 seed, scored a league-best 1,654.52 points, and beat Evan by 63 in the semifinal. Then he won the championship by 0.06 points, the closest game in league history, and it went his way. The follow-up has been rougher: 6-7 in 2026 with the fewest points in the league, the textbook champion's hangover. He's 3-0 all-time against Evan, but 0-3 against Britton, the one manager he's never beaten. Player type: big-game closer. The trophy is his until somebody takes it, and after the way he won it, nobody should count him out.",
+      "photo": "img/managers/jackson-anderson.jpg",
+      "notes": [
+        "The league's only champion (2025).",
+        "Won the title game by 0.06 points, the closest game in league history.",
+        "Went from the most points in the league (2025) to the fewest (2026)."
+      ]
+    },
+    "Johnny Mortensen": {
+      "motto": "",
+      "favoriteTeam": "",
+      "hypeSong": "",
+      "rival": "",
+      "bio": "Johnny Mortensen holds the league record for most points in a season: 1,805.70 in 2026, more than 80 clear of anyone else. That's the biggest leap in the league, from 6-7 and eighth in scoring in 2025 to the 2 seed in 2026. He took Jahmyr Gibbs #1 overall, named his team Baby Back Gibbs, and it paid off. His 185.38 in week 8 is the second-highest score ever. He also made 78 roster moves across two seasons, second only to Boston. He's a perfect 3-0 against Boston, but 0-2 against Jackson. Player type: offensive machine. If the 2026 version of Johnny shows up every year, the rest of the league is playing for second.",
+      "photo": "img/managers/johnny-mortensen.jpg",
+      "notes": [
+        "Holds the record for most points in a season (1,805.70 in 2026).",
+        "Second-highest single-week score in league history (185.38).",
+        "Biggest improvement in the league: from the 7 seed to the 2 seed in one year."
+      ]
+    },
+    "Josh West": {
+      "motto": "",
+      "favoriteTeam": "",
+      "hypeSong": "",
+      "rival": "",
+      "bio": "Josh West is the league's comeback story. In 2025 he scored 1,365.04 points, the fewest of anyone in a season, and went 4-9. In 2026 he jumped to 7-6 and a playoff spot as the 5 seed, helped by trading Brock Purdy and Bucky Irving for Malik Nabers. The floor is still a problem: two of the four lowest scores in league history are his, including a 65.36 in the final week of the 2026 regular season. He's 3-1 against Hayden and 2-1 against the reigning champ, but 0-2 against Boston. Player type: wildcard. Nobody in the league knows which Josh is showing up, including Josh.",
+      "photo": "img/managers/josh-west.jpg",
+      "notes": [
+        "Fewest points in a season in league history (1,365.04 in 2025).",
+        "Owns two of the four lowest scores ever.",
+        "Went from the 9 seed to the 5 seed in one year."
+      ]
+    },
+    "Jacob West": {
+      "motto": "",
+      "favoriteTeam": "",
+      "hypeSong": "",
+      "rival": "",
+      "bio": "Jacob West is the only manager to miss the playoffs in both seasons, and his 7-19 career record (.269) is the worst among anyone with two years in the league. It isn't for lack of trying: his nine trades are the most in league history, including dealing Ashton Jeanty for Bucky Irving and Germie Bernard in 2026. He spent the third overall pick in 2026 on Ja'Marr Chase, and the season still ended at 4-9. He's 0-7 combined against Gatlin, Boston and Evan. There is one bright spot: in 2026 he beat the reigning champ, 140.94 to 115.14. Player type: tinkerer. Jacob is going to trade his way out of this eventually. Probably.",
+      "photo": "img/managers/jacob-west.jpg",
+      "notes": [
+        "The only manager to miss the playoffs in both seasons.",
+        "Most trades in league history (9).",
+        "0-7 combined against Gatlin, Boston and Evan."
+      ]
+    },
+    "Evan Manning": {
+      "motto": "",
+      "favoriteTeam": "",
+      "hypeSong": "",
+      "rival": "",
+      "bio": "Evan Manning has done the least and won the most. He's made the fewest roster moves of anyone, 13 in two seasons, and has never made a trade. He's still one of only three managers to make the playoffs both years, and he enters the 2026 postseason as the 3 seed at 8-5. He also owns the biggest blowout in league history: 181.78 to 45.90 over Hayden in week 7 of 2026, a 135.88-point beatdown. In 2025 he knocked Britton out in the first round before Jackson ended his run in the semis. He's 4-1 against Britton, the most wins any manager has over a single opponent. Player type: autopilot. Draft well, set the lineup, and let everyone else panic. So far it's working.",
+      "photo": "img/managers/evan-manning.jpg",
+      "notes": [
+        "Fewest roster moves in the league (13) and has never made a trade.",
+        "Holds the biggest blowout in league history (135.88 points over Hayden, 2026).",
+        "4-1 all-time against Britton."
+      ]
+    },
+    "Gatlin Solomon": {
+      "motto": "",
+      "favoriteTeam": "",
+      "hypeSong": "",
+      "rival": "",
+      "bio": "Gatlin Solomon owns the best résumé in the league that doesn't include a ring. His .654 career win percentage and 127.0 points per game both lead the league, and he's one of only three managers to make the playoffs in both seasons. In 2026 he took the #1 seed at 9-4 with the second-most points in the league. The playoffs are where it hasn't clicked yet: as the 3 seed in 2025 he lost his only playoff game to the 6 seed. He also owns the league's second-closest loss, by 0.14 points to Evan in 2026. Player type: regular-season juggernaut. Everyone knows how good Gatlin is. The question is whether he'll ever have a January to prove it.",
+      "photo": "img/managers/gatlin-solomon.jpg",
+      "notes": [
+        "Best career win percentage in the league (.654).",
+        "Highest career scoring average (127.0 per game).",
+        "One of three managers to make the playoffs in both seasons."
+      ]
+    },
+    "Nick Bouck": {
+      "motto": "",
+      "favoriteTeam": "",
+      "hypeSong": "",
+      "rival": "",
+      "bio": "Nick Bouck is the league's only rookie, and the welcome was rough. He went 3-10 in 2026 for the 10 seed, posted the lowest scoring average in the league (108.8) and closed the season on a four-game losing streak. He's the only manager who has never scored 140 points in a week; his best was 137.20. There were bright spots: he took James Cook and Trey McBride early, and he beat both Boston and Britton once. Player type: rookie paying his dues. Every league needs a new guy learning the hard way, and Nick has done his time. Year two is where we find out what he's made of.",
+      "photo": "img/managers/nick-bouck.jpg",
+      "notes": [
+        "The league's only first-year manager (joined 2026).",
+        "Only manager to never score 140 points in a week (best: 137.20).",
+        "Lowest scoring average in the league (108.8 per game)."
+      ]
+    }
+  },
+  "rivalries": [],
+  "_rivalries_example": [
+    {
+      "a": "Britton Anderson",
+      "b": "Boston Anderson",
+      "name": "Name your rivalry",
+      "trophy": "Trophy name",
+      "stakes": "Loser buys dinner"
+    }
+  ],
+  "rules": [
+    {
+      "title": "Buy-in & Payouts",
+      "items": []
+    },
+    {
+      "title": "Draft Order",
+      "items": []
+    },
+    {
+      "title": "Waivers & Free Agents",
+      "items": []
+    },
+    {
+      "title": "Trades",
+      "items": []
+    },
+    {
+      "title": "Keepers",
+      "items": []
+    }
+  ],
+  "awards": {},
+  "_awards_example": {
+    "2025": {
+      "Best Draft": "Name",
+      "GM of the Year": "Name"
+    }
+  },
+  "bets": [],
+  "_bets_example": [
+    {
+      "season": "2026",
+      "bet": "Who finishes higher",
+      "between": [
+        "Britton Anderson",
+        "Boston Anderson"
+      ],
+      "amount": "$20",
+      "winner": ""
+    }
+  ],
+  "wire": {},
+  "_wire_example": {
+    "2026": {
+      "13": "A commissioner's note that appears at the top of the week 13 Ranchers Report."
+    }
+  },
+  "matchupOfTheWeek": {},
+  "_matchupOfTheWeek_example": {
+    "2026": {
+      "14": [
+        "Britton Anderson",
+        "Josh West"
+      ]
+    }
+  }
+}
