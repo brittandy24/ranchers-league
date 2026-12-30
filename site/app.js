@@ -399,12 +399,14 @@
     // Trades
     const trades = [...s.trades].sort((a, b) => (b.date || 0) - (a.date || 0)).slice(0, 3);
     const report = latestReport();
+    const homeSpecial = specials().find((x) => x.yr === curYear);
     const hsRows = Array.from({ length: Math.min(lw, s.finalWeek) }, (_, i) => i + 1).map((w) => { const wk = shownFinal.filter((x) => x.yr === curYear && x.w === w).sort(by('s')); if (!wk.length) return ''; const t = wk[0]; return `<tr><td class="rk">${w}</td><td>${mCell(t.m, esc(tName(curYear, t.t)))}</td><td class="n hs-v">${f2(t.s)}</td></tr>`; }).join('');
     return `
       <section class="hero">${crest(false)}<div style="font:600 clamp(40px,7vw,72px)/1 var(--display);text-transform:uppercase;letter-spacing:.04em;margin-top:10px">${esc(L.league.name)}</div>
         <div class="eyebrow" style="margin-top:8px">${esc(X.tagline || 'Constitution & Record Book')}</div>
         <div class="hero-meta"><span>Est. ${esc(X.established || years[0])}</span><span>Updated ${upd.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span></div></section>
-      ${report ? `<a href="#report--${report.yr}-${report.w}" class="rr-home">${issueHtml(report, false)}<div class="rr-more">Read the full issue →</div></a><div style="text-align:center;margin-top:8px"><a href="#report" class="mono" style="font-size:11px;letter-spacing:.1em">VIEW ARCHIVE →</a></div>` : ''}
+      ${homeSpecial ? `<a href="#report--sp-${homeSpecial.id}" class="rr-home">${specialHtml(homeSpecial, false)}<div class="rr-more">Read the year-end special →</div></a><div style="text-align:center;margin-top:8px"><a href="#report" class="mono" style="font-size:11px;letter-spacing:.1em">VIEW ARCHIVE →</a></div>` : ''}
+      ${report && !homeSpecial ? `<a href="#report--${report.yr}-${report.w}" class="rr-home">${issueHtml(report, false)}<div class="rr-more">Read the full issue →</div></a><div style="text-align:center;margin-top:8px"><a href="#report" class="mono" style="font-size:11px;letter-spacing:.1em">VIEW ARCHIVE →</a></div>` : ''}
       ${C.games.some((g) => g.playoff && g.tier === 'WINNERS_BRACKET') ? `<h2>The ${curYear} Playoff Bracket</h2><p class="sub">${C.playoffTeams} teams. Seeds 1 and 2 earn a first-round bye.</p>${bracketHtml(curYear)}` : ''}
       ${posHtml}
       ${stand}
@@ -881,10 +883,59 @@
       ${full ? r.sec.map(([h, b]) => `<section><h4>${h}</h4>${b}</section>`).join('') : ''}
     </article>`;
   }
+  // ---------------------------------------------------------------- Year-end trade special
+  function tradeLedger(yr) {
+    const s = S[yr]; const rows = LU[yr];
+    const ptsFor = (pid, tid, w) => { let pts = 0, gp = 0; for (const r of rows) if (r.pid === pid && r.tid === tid && r.w >= w && r.started) { pts += r.pts; gp++; } return { pts, gp }; };
+    const out = s.trades.map((t, i) => {
+      const tids = [...new Set(t.items.flatMap((x) => [x[1], x[2]]))];
+      const side = {}; for (const tid of tids) { const got = t.items.filter((x) => x[2] === tid).map((x) => ({ pid: x[0], name: P(x[0])[0], pos: P(x[0])[1], ...ptsFor(x[0], tid, t.w) })); side[tid] = { got, tot: sum(got.map((g) => g.pts)) }; }
+      for (const tid of tids) side[tid].net = side[tid].tot - sum(tids.filter((o) => o !== tid).map((o) => side[o].tot));
+      return { i, t, tids, side };
+    });
+    const byMgr = {}; for (const d of out) for (const tid of d.tids) { const m = tMgr(yr, tid); (byMgr[m] = byMgr[m] || []).push({ d, tid, net: d.side[tid].net }); }
+    return { list: out, byMgr };
+  }
+  function tradeCard(yr, d, tid, kind) {
+    const other = d.tids.find((o) => o !== tid); const me = d.side[tid], them = d.side[other];
+    const pl = (g) => g.length ? g.map((x) => `${esc(x.name)} <span class="muted">${x.pos} · ${f1(x.pts)}</span>`).join('<br>') : '<span class="muted">Nothing</span>';
+    return `<div class="yt-deal ${kind}"><div class="yt-k">${kind === 'best' ? 'Best trade' : 'Worst trade'} · Week ${d.t.w}<span class="yt-net ${me.net >= 0 ? 'pos' : 'neg'}">${me.net >= 0 ? '+' : ''}${f1(me.net)}</span></div>
+      <div class="yt-sides"><div><div class="yt-lab">Got</div>${pl(me.got)}</div><div><div class="yt-lab">Sent to ${esc(mName(tMgr(yr, other)).split(' ')[0])}</div>${pl(them.got)}</div></div></div>`;
+  }
+  const specials = () => Object.entries(X.specialIssues || {}).map(([id, v]) => ({ id, ...v })).filter((v) => S[v.yr]).sort((a, b) => b.yr - a.yr);
+  function specialHtml(sp, full) {
+    const yr = sp.yr, s = S[yr]; const led = tradeLedger(yr);
+    const order = [...s.teams].sort((a, b) => (a.finalRank || 99) - (b.finalRank || 99)).map((t) => s.tById[t.id].mgr).filter((m) => m && !gone(m));
+    const blocks = order.map((m) => {
+      const txt = (sp.managers || {})[mName(m)] || {}; const mine = (led.byMgr[m] || []).slice().sort((a, b) => b.net - a.net);
+      const t = s.teams.find((x) => s.tById[x.id].mgr === m); const tot = sum(mine.map((x) => x.net));
+      const meta = `${t.finalRank === 1 ? '🏆 Champion' : 'Finished ' + ordinal(t.finalRank)} · ${t.w}-${t.l} · ${mine.length} trade${mine.length === 1 ? '' : 's'}${mine.length ? ` · net ${tot >= 0 ? '+' : ''}${f1(tot)}` : ''}`;
+      let body = '';
+      if (!mine.length) body = `<p>${esc(txt.none || 'No trades this season.')}</p>`;
+      else {
+        const best = mine[0], worst = mine[mine.length - 1];
+        body = `<div class="yt-pair">${tradeCard(yr, best.d, best.tid, 'best')}${mine.length > 1 ? tradeCard(yr, worst.d, worst.tid, 'worst') : ''}</div>${txt.best ? `<p><b>The good:</b> ${esc(txt.best)}</p>` : ''}${txt.worst ? `<p><b>The bad:</b> ${esc(txt.worst)}</p>` : ''}`;
+      }
+      return `<section class="yt-mgr"><div class="yt-top">${av(m, 'md')}<div><h4><a href="#manager--${m}">${esc(mName(m))}</a></h4><div class="yt-meta">${esc(M[m].seasons[yr]?.name || '')} · ${meta}</div></div></div>${body}${txt.verdict ? `<p class="yt-verdict"><b>Verdict:</b> ${esc(txt.verdict)}</p>` : ''}</section>`;
+    });
+    const ch = champs[yr];
+    return `<article class="rr ${full ? 'full' : ''}">
+      <div class="rr-mast"><span>Season ${yr} · Year-End Special</span><span>The Ranchers Report</span></div>
+      <div class="rr-title">${esc(sp.title)}</div><div class="rr-deck">${esc(sp.deck)}</div>
+      <h3 class="rr-head">${esc(sp.headline)}</h3>
+      ${ch && full ? `<div class="yt-champ">${portrait(M[ch.champ], 'champ-pic')}<div><div class="card-k">${yr} Champion</div><div class="big">🏆 ${esc(mName(ch.champ))}</div><div class="muted">${esc(M[ch.champ].seasons[yr]?.name || '')}${ch.runner ? ` · beat ${esc(mName(ch.runner))} in the final` : ''}</div></div></div>` : ''}
+      <p class="rr-lede">${esc(sp.lede)}</p>
+      ${full ? `<p class="muted" style="font-size:13px;margin-top:12px">${esc(sp.method || '')}</p>${blocks.join('')}
+      ${(sp.awards || []).length ? `<section><h4>The Trade Awards</h4><ul class="rr-list">${sp.awards.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join('')}</ul></section>` : ''}
+      <section><h4>Every Trade of ${yr}</h4>${led.list.map((d) => `<div class="yt-row"><span class="card-k">Wk ${d.t.w}</span>${d.tids.map((tid) => `<span>${esc(mName(tMgr(yr, tid)).split(' ')[0])} <b class="${d.side[tid].net >= 0 ? 'pos' : 'neg'}">${d.side[tid].net >= 0 ? '+' : ''}${f1(d.side[tid].net)}</b> <span class="muted">(${d.side[tid].got.map((g) => esc(g.name)).join(', ') || 'nothing'})</span></span>`).join('<span class="muted"> · </span>')}</div>`).join('')}</section>
+      ${sp.closing ? `<section><p class="rr-lede">${esc(sp.closing)}</p></section>` : ''}` : ''}
+    </article>`;
+  }
   function latestReport() { for (const y of [...years].reverse()) for (let w = S[y].finalWeek; w >= 1; w--) { const r = reportFor(y, w); if (r) return r; } return null; }
   pages.report = (arg) => {
+    if (arg && arg.startsWith('sp-')) { const sp = specials().find((x) => x.id === arg.slice(3)); if (sp) return head('The Ranchers Report', `${sp.yr} Year-End Special`, '') + `<p><a href="#report" class="mono" style="font-size:12px">← ALL ISSUES</a></p>` + specialHtml(sp, true); }
     if (arg) { const [y, w] = arg.split('-').map(Number); const r = S[y] && reportFor(y, w); if (r) return head('The Ranchers Report', `Week ${w}, ${y}`, '') + `<p><a href="#report" class="mono" style="font-size:12px">← ALL ISSUES</a></p>` + issueHtml(r, true); }
-    const items = [];
+    const items = specials().map((sp) => `<a class="rr-item special" href="#report--sp-${sp.id}"><div class="rr-mast"><span>Season ${sp.yr} · Year-End Special</span><span>Special</span></div><div class="rr-head sm">${esc(sp.headline)}</div><div class="muted" style="font-size:13px">${esc(sp.deck)}</div></a>`);
     for (const y of [...years].reverse()) for (let w = S[y].finalWeek; w >= 1; w--) { const r = reportFor(y, w); if (r) items.push(`<a class="rr-item" href="#report--${y}-${w}"><div class="rr-mast"><span>Season ${y} · Week ${w}</span><span>No. ${w}</span></div><div class="rr-head sm">${r.headline}</div><div class="muted" style="font-size:13px">${esc(r.deck)}</div></a>`); }
     return head('More', 'The Ranchers Report', 'The league newsletter: a new issue every week, written from that week’s results. Add a commissioner’s note to any issue in data/extras.json.') + `<div class="rr-archive">${items.join('')}</div>`;
   };
