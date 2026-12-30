@@ -884,6 +884,44 @@
     </article>`;
   }
   // ---------------------------------------------------------------- Year-end trade special
+  function seasonAwards(yr) {
+    const s = S[yr]; const fin = allFinal.filter((x) => x.yr === yr && !gone(x.m)); const reg = fin.filter((x) => !x.playoff);
+    const A = []; const add = (id, title, m, val, sub = '') => m && A.push({ id, title, m, val, sub });
+    const tm = (m) => s.teams.find((t) => s.tById[t.id].mgr === m);
+    const live = s.teams.filter((t) => !gone(s.tById[t.id].mgr)).map((t) => ({ t, m: s.tById[t.id].mgr }));
+    const ch = champs[yr]; if (ch) add('champ', 'League Champion', ch.champ, '🏆', `Beat ${mName(ch.runner)} in the final`);
+    const rs = [...live].sort((a, b) => (a.t.seed || 99) - (b.t.seed || 99))[0]; add('regseason', 'Regular Season Champion', rs.m, `${rs.t.w}-${rs.t.l}`, 'The 1 seed');
+    const md = medalsFor(yr); for (const p of ['QB', 'RB', 'WR', 'TE']) if (md[p]) { const pts = sum(LU[yr].filter((r) => r.started && r.w <= s.regWeeks && r.mgr === md[p] && r.pos === p).map((r) => r.pts)); add('medal' + p, `${p} Medal`, md[p], f1(pts), `Most regular-season ${p} points`); }
+    const pk = [...live].sort((a, b) => b.t.pf - a.t.pf)[0]; add('pointsking', 'Points King', pk.m, f1(pk.t.pf), 'Most regular-season points');
+    const ap = {}; for (let w = 1; w <= s.regWeeks; w++) { const wk = reg.filter((x) => x.w === w); for (const x of wk) { ap[x.m] = ap[x.m] || [0, 0]; for (const y of wk) if (y !== x) ap[x.m][x.s > y.s ? 0 : 1]++; } }
+    const luck = live.map(({ t, m }) => { const a = ap[m] || [0, 1]; return { m, t, d: t.w / (t.w + t.l || 1) - a[0] / (a[0] + a[1] || 1), a }; });
+    const lk = [...luck].sort((a, b) => b.d - a.d)[0], ul = [...luck].sort((a, b) => a.d - b.d)[0];
+    add('lucky', 'Luckiest Manager', lk.m, `${lk.t.w}-${lk.t.l}`, `Would have been ${lk.a[0]}-${lk.a[1]} playing everyone every week`);
+    add('unlucky', 'Unluckiest Manager', ul.m, `${ul.t.w}-${ul.t.l}`, `Would have been ${ul.a[0]}-${ul.a[1]} playing everyone every week`);
+    const hi = [...fin].sort(by('s'))[0]; add('high', 'Highest Score', hi.m, f2(hi.s), `Week ${hi.w} vs ${mName(hi.om)}`);
+    const lo = [...fin].sort(by('s', 1))[0]; add('low', 'Lowest Score', lo.m, f2(lo.s), `Week ${lo.w} vs ${mName(lo.om)}`);
+    const wins = fin.filter((x) => x.won).map((x) => ({ ...x, mar: x.s - x.os }));
+    const bl = [...wins].sort(by('mar'))[0]; add('blowout', 'Biggest Blowout', bl.m, '+' + f1(bl.mar), `${f2(bl.s)}-${f2(bl.os)} over ${mName(bl.om)}, Week ${bl.w}`);
+    const cl = [...wins].sort(by('mar', 1))[0]; add('closest', 'Closest Win', cl.m, '+' + f2(cl.mar), `${f2(cl.s)}-${f2(cl.os)} over ${mName(cl.om)}, Week ${cl.w}`);
+    const hb = fin.filter((x) => !x.won && !x.tie).sort(by('s'))[0]; add('heartbreak', 'Heartbreaker', hb.m, f2(hb.s), `Highest score in a loss: lost to ${mName(hb.om)}, Week ${hb.w}`);
+    const crowns = {}; for (let w = 1; w <= s.regWeeks; w++) { const b = reg.filter((x) => x.w === w).sort(by('s'))[0]; if (b) crowns[b.m] = (crowns[b.m] || 0) + 1; }
+    const cr = Object.entries(crowns).sort((a, b) => b[1] - a[1])[0]; if (cr) add('crowns', 'Weekly High Score Crowns', cr[0], cr[1], `Top score in ${cr[1]} of ${s.regWeeks} regular-season weeks`);
+    const lows = {}; for (let w = 1; w <= s.regWeeks; w++) { const b = reg.filter((x) => x.w === w).sort(by('s', 1))[0]; if (b) lows[b.m] = (lows[b.m] || 0) + 1; }
+    const lw = Object.entries(lows).sort((a, b) => b[1] - a[1])[0]; if (lw) add('basement', 'Basement Dweller', lw[0], lw[1], `Lowest score of the week ${lw[1]} times`);
+    const st = LU[yr].filter((r) => r.started && !gone(r.mgr)); const ptot = {}; for (const r of st) { const k = r.pid + '|' + r.mgr; ptot[k] = (ptot[k] || 0) + r.pts; }
+    const mvp = Object.entries(ptot).sort((a, b) => b[1] - a[1])[0]; if (mvp) { const [pid, m] = mvp[0].split('|'); add('mvp', 'League MVP', m, f1(mvp[1]), `${P(pid)[0]} (${P(pid)[1]}), most starter points for one team`); }
+    const bw = [...st].sort(by('pts'))[0]; if (bw) add('bestweek', 'Performance of the Year', bw.mgr, f2(bw.pts), `${bw.name} (${bw.pos}), Week ${bw.w}`);
+    const bb = LU[yr].filter((r) => !r.started && !gone(r.mgr) && r.pos !== 'K').sort(by('pts'))[0]; if (bb) add('bench', 'Bench Blunder of the Year', bb.mgr, f2(bb.pts), `Sat ${bb.name} (${bb.pos}) in Week ${bb.w}`);
+    const ptsOn = (pid, tid) => sum(LU[yr].filter((r) => r.pid === pid && r.tid === tid && r.started).map((r) => r.pts));
+    const picks = s.draft.map((d) => ({ d, m: tMgr(yr, d[2]), v: ptsOn(d[3], d[2]) })).filter((x) => !gone(x.m));
+    const steal = picks.filter((x) => x.d[1] >= 6).sort(by('v'))[0]; if (steal) add('steal', 'Draft Steal', steal.m, f1(steal.v), `${P(steal.d[3])[0]}, round ${steal.d[1]} (pick ${steal.d[0]})`);
+    const bust = picks.filter((x) => x.d[1] <= 2).sort(by('v', 1))[0]; if (bust) add('bust', 'Draft Bust', bust.m, f1(bust.v), `${P(bust.d[3])[0]}, round ${bust.d[1]} (pick ${bust.d[0]}), starter points for him`);
+    const own = new Set([...s.draft.map((d) => d[3] + '_' + d[2]), ...s.trades.flatMap((t) => t.items.map((i) => i[0] + '_' + i[2]))]); const wv = {};
+    for (const r of st) { const k = r.pid + '_' + r.tid; if (!own.has(k)) wv[k] = (wv[k] || 0) + r.pts; }
+    const wg = Object.entries(wv).sort((a, b) => b[1] - a[1])[0]; if (wg) { const [pid, tid] = wg[0].split('_'); add('waiver', 'Waiver Wire Gem', tMgr(yr, +tid), f1(wg[1]), `${P(pid)[0]} (${P(pid)[1]}), off the wire`); }
+    const wk = [...live].sort((a, b) => (b.t.moves?.acq || 0) - (a.t.moves?.acq || 0))[0]; if (wk.t.moves) add('waiverking', 'Waiver Wire Addict', wk.m, wk.t.moves.acq, 'Most pickups');
+    return A;
+  }
   function tradeLedger(yr) {
     const s = S[yr]; const rows = LU[yr];
     const ptsFor = (pid, tid, w) => { let pts = 0, gp = 0; for (const r of rows) if (r.pid === pid && r.tid === tid && r.w >= w && r.started) { pts += r.pts; gp++; } return { pts, gp }; };
@@ -925,8 +963,10 @@
       <h3 class="rr-head">${esc(sp.headline)}</h3>
       ${ch && full ? `<div class="yt-champ">${portrait(M[ch.champ], 'champ-pic')}<div><div class="card-k">${yr} Champion</div><div class="big">🏆 ${esc(mName(ch.champ))}</div><div class="muted">${esc(M[ch.champ].seasons[yr]?.name || '')}${ch.runner ? ` · beat ${esc(mName(ch.runner))} in the final` : ''}</div></div></div>` : ''}
       <p class="rr-lede">${esc(sp.lede)}</p>
-      ${full ? `<p class="muted" style="font-size:13px;margin-top:12px">${esc(sp.method || '')}</p>${blocks.join('')}
-      ${(sp.awards || []).length ? `<section><h4>The Trade Awards</h4><ul class="rr-list">${sp.awards.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join('')}</ul></section>` : ''}
+      ${full ? `${(sp.sections || []).map(([h, b]) => `<section><h4>${esc(h)}</h4><p class="rr-lede">${esc(b)}</p></section>`).join('')}
+      <section><h4>Final Standings</h4><ol class="rr-list rr-ol">${order.map((m) => { const t = s.teams.find((x) => s.tById[x.id].mgr === m); return `<li>${esc(mName(m))} <span class="muted">${esc(M[m].seasons[yr]?.name || '')} · ${t.w}-${t.l} · ${f2(t.pf)} PF</span>${t.finalRank === 1 ? ' 🏆' : t.finalRank === 2 ? ' 🥈' : t.finalRank === 3 ? ' 🥉' : ''}</li>`; }).join('')}</ol></section>
+      <section><h4>The ${yr} Ranchers Awards</h4><div class="aw-grid">${seasonAwards(yr).map((a) => `<div class="aw"><div class="aw-k">${esc(a.title)}</div><div class="aw-who">${av(a.m, 'sm')}<a href="#manager--${a.m}">${esc(mName(a.m))}</a><span class="aw-v">${esc(String(a.val))}</span></div><div class="aw-sub">${esc(a.sub)}</div>${(sp.quips || {})[a.id] ? `<div class="aw-q">${esc(sp.quips[a.id])}</div>` : ''}</div>`).join('')}</div></section>
+      <section><h4>The Trade Autopsy</h4><p class="muted" style="font-size:13px">${esc(sp.method || '')}</p></section>${blocks.join('')}
       <section><h4>Every Trade of ${yr}</h4>${led.list.map((d) => `<div class="yt-row"><span class="card-k">Wk ${d.t.w}</span>${d.tids.map((tid) => `<span>${esc(mName(tMgr(yr, tid)).split(' ')[0])} <b class="${d.side[tid].net >= 0 ? 'pos' : 'neg'}">${d.side[tid].net >= 0 ? '+' : ''}${f1(d.side[tid].net)}</b> <span class="muted">(${d.side[tid].got.map((g) => esc(g.name)).join(', ') || 'nothing'})</span></span>`).join('<span class="muted"> · </span>')}</div>`).join('')}</section>
       ${sp.closing ? `<section><p class="rr-lede">${esc(sp.closing)}</p></section>` : ''}` : ''}
     </article>`;
