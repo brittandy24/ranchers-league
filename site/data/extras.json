@@ -171,12 +171,7 @@
       "items": []
     }
   ],
-  "awards": {
-    "2026": {
-      "Trade of the Year": "Johnny Mortensen (+171.9)",
-      "Most trades": "Jacob West (6)"
-    }
-  },
+  "awards": {},
   "_awards_example": {
     "2025": {
       "Best Draft": "Name",
@@ -212,14 +207,14 @@
     }
   },
   "specialIssues": {
-    "2026-trades": {
+    "2026-year-end": {
       "yr": 2026,
       "kind": "trades",
       "date": "2026-12-30",
-      "title": "The Ranchers Report: 2026 Year-End Special, The Trade Autopsy",
-      "deck": "Fourteen trades, ten managers, and the receipts",
-      "headline": "Hayden won the title without a trade. Everyone else has some explaining to do.",
-      "lede": "Fourteen trades went through this year. The champion made none of them. That's the takeaway, and it should humble everybody. The Report went back through every deal and added up what each side's new players scored in its starting lineup from the trade on, playoffs included. That's the only number that counts. Every manager gets his best trade and his worst trade, with a verdict. Some of you get a roast. You earned it.",
+      "title": "The Ranchers Report: 2026 Year-End Special",
+      "deck": "The champion, the awards, the trades, and the receipts",
+      "headline": "Hayden Anderson is your 2026 champion. Nobody saw it coming, Hayden included.",
+      "lede": "The sixth seed won it all. Hayden finished seventh in points, made zero trades, posted the lowest score of the entire season (45.90 in Week 7), and still walked out with the trophy. Then he beat Evan by 0.48, Johnny by 10.38 and Britton by 7.54 on the way through the bracket. This is the Year-End Special: how the playoffs went, who took home every award, and an autopsy of all 14 trades. Some of you get a roast. You earned it.",
       "method": "How we scored it: for each trade, we added up the points the incoming players scored in that manager's starting lineup from the week of the trade through Week 16, then subtracted what the other side got. Bench points don't count. Neither do vibes.",
       "managers": {
         "Hayden Anderson": {
@@ -271,33 +266,38 @@
           "verdict": "Undefeated trader, 6-7, finished ninth. He made one good deal and called it a season. Trust the process, apparently."
         }
       },
-      "awards": [
+      "closing": "That's 2026. Hayden takes the trophy, Johnny takes the medals, Josh takes a long look in the mirror, and everyone else gets eight months to think about what they did. See you at the draft.",
+      "sections": [
         [
-          "Trade of the Year",
-          "Johnny Mortensen: Diggs, Chase and Stevenson from Jacob (+171.9)"
-        ],
-        [
-          "Heist of the Year (runner-up)",
-          "Britton Anderson: Brock Purdy and Bucky Irving from Josh (+102.2)"
-        ],
-        [
-          "Best Trader",
-          "Gatlin Solomon: +101.9 across three deals"
-        ],
-        [
-          "Worst Trader",
-          "Josh West: -241.2 across five deals"
-        ],
-        [
-          "Most Trades",
-          "Jacob West: six, including buying back Ja'Marr Chase nine days after trading him away"
-        ],
-        [
-          "The Hayden Award for Doing Nothing",
-          "Hayden Anderson and Evan Manning: zero trades each. One won the title. One lost by 0.48."
+          "How the Playoffs Went",
+          "Gatlin (9-4) and Johnny (8-5) took the byes. In the quarterfinals Britton crushed Josh 125.18-79.80, and Hayden survived Evan 148.42-147.94, the closest playoff game of the year. In the semis Britton knocked off the 1-seed Gatlin 129.48-119.58, and Hayden took out Points King Johnny 132.86-122.48. In the final, The Empire put up 120.34 and Laporta Potty answered with 127.88. Johnny beat Gatlin for third, so the 1 seed went 0-2 and finished fourth. Evan won the fifth place game, which helps nobody."
         ]
       ],
-      "closing": "That's 2026. Hayden takes the trophy, Josh takes a long look in the mirror, and everyone else gets eight months to think about their offers. The trade market opens again in August. Hayden probably won't use it."
+      "quips": {
+        "champ": "Seventh in points, sixth seed, zero trades, and the lowest score of the year. Champion. Fantasy football is not a real sport and Hayden is its king.",
+        "regseason": "Best record in the league, then 0-2 in the playoffs. Gatlin peaked in November and he knows it.",
+        "medalQB": "Johnny drafted Joe Burrow in round 7 and rode him to a medal. Everybody who took a QB early should feel bad.",
+        "medalRB": "Baby Back Gibbs earned the name. Jahmyr Gibbs did most of the carrying, 407.5 points of it.",
+        "medalWR": "The one medal the commissioner managed to win. He'll be bringing it up until August.",
+        "medalTE": "Johnny swept three of the four medals. At this point he's not a manager, he's a medal cabinet.",
+        "pointsking": "Most points in the league by more than 80, and still lost in the semis. Points don't win titles. Hayden is proof.",
+        "lucky": "Jackson would have gone 37-80 playing everyone every week, the worst mark in the league, but somehow stumbled into 6-7. Schedule-maker's favorite son.",
+        "unlucky": "Nick was bad, but not 3-10 bad. The schedule took him behind the barn every single week.",
+        "high": "190.96 in Week 1. Britton peaked on opening day and spent the rest of the year chasing it.",
+        "low": "45.90. The future champion put up 45.90. Write that on the trophy.",
+        "blowout": "A 135.88-point beatdown, and the guy on the wrong end of it won the title. Evan beat the champion by 136 and then lost to him by 0.48 when it mattered.",
+        "closest": "Evan won by 0.14 in Week 12, then lost by 0.48 in the playoffs. The fantasy gods give, and the fantasy gods really take.",
+        "heartbreak": "165.66 points and a loss. That would have beaten every other team in the league that week, except the one he was playing.",
+        "crowns": "Four weekly crowns, zero playoff wins.",
+        "basement": "Jacob had the worst score of the week four times. He also made six trades. These facts may be related.",
+        "mvp": "407.5 points from one running back. Johnny didn't name his team after Gibbs for nothing.",
+        "bestweek": "48.2 from Gibbs in Week 12, the best single game anyone had all year.",
+        "bench": "George Pickens dropped 43.5 on Boston's bench. Boston made 57 pickups and still couldn't find a starting spot for him.",
+        "steal": "Round 7, pick 61, and 290 starter points. That's a first-round season for the price of a seventh-round pick.",
+        "bust": "Boston spent a second-round pick on Saquon, got 12 points out of him, and traded him after three weeks. In fairness, the only thing worse than drafting him would have been keeping him.",
+        "waiver": "Jackson picked up Bryce Young off waivers and got 214 points out of him. Somehow the best waiver move of the year came from the guy who made one trade.",
+        "waiverking": "57 pickups. Boston treated the waiver wire like a group chat he couldn't put down."
+      }
     }
   }
 }
