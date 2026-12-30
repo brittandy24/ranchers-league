@@ -171,7 +171,12 @@
       "items": []
     }
   ],
-  "awards": {},
+  "awards": {
+    "2026": {
+      "Trade of the Year": "Johnny Mortensen (+171.9)",
+      "Most trades": "Jacob West (6)"
+    }
+  },
   "_awards_example": {
     "2025": {
       "Best Draft": "Name",
@@ -204,6 +209,95 @@
         "Britton Anderson",
         "Josh West"
       ]
+    }
+  },
+  "specialIssues": {
+    "2026-trades": {
+      "yr": 2026,
+      "kind": "trades",
+      "date": "2026-12-30",
+      "title": "The Ranchers Report: 2026 Year-End Special, The Trade Autopsy",
+      "deck": "Fourteen trades, ten managers, and the receipts",
+      "headline": "Hayden won the title without a trade. Everyone else has some explaining to do.",
+      "lede": "Fourteen trades went through this year. The champion made none of them. That's the takeaway, and it should humble everybody. The Report went back through every deal and added up what each side's new players scored in its starting lineup from the trade on, playoffs included. That's the only number that counts. Every manager gets his best trade and his worst trade, with a verdict. Some of you get a roast. You earned it.",
+      "method": "How we scored it: for each trade, we added up the points the incoming players scored in that manager's starting lineup from the week of the trade through Week 16, then subtracted what the other side got. Bench points don't count. Neither do vibes.",
+      "managers": {
+        "Hayden Anderson": {
+          "none": "Zero trades. Three waiver pickups all season. Seventh in points scored, sixth seed, and somehow the 2026 champion of The Ranchers. Hayden logged in about as often as a smoke detector chirps, set his lineup, and beat Evan by 0.48, Johnny by 10 and Britton by 7.5 to win it all. The rest of the league spent the fall sending each other 3-for-2 offers. Hayden spent it proving none of it matters. Laporta Potty: built different, or never built at all. Either way, the trophy is his.",
+          "verdict": "Champion. No notes. (We tried to find notes.)"
+        },
+        "Britton Anderson": {
+          "best": "Nabers for Brock Purdy and Bucky Irving was a heist. Purdy put up 249.6 in Britton's lineup and drove The Empire all the way to the title game.",
+          "worst": "Then he sent Swift, Mike Evans and Montgomery to Gatlin for Tee Higgins and De'Von Achane. Achane gave him one start and 1.7 points. Gatlin got 256.7 points out of those three guys. And Bucky Irving, the throw-in from the Purdy deal? Britton flipped him to Jacob for Jeanty, and Bucky dropped 152.8 for Jacob. Britton basically paid for Jacob's running back room.",
+          "verdict": "Runner-up. He won one heist, made two donations, and lost the final by 7.54. The man who built this website did not build a winning trade record."
+        },
+        "Johnny Mortensen": {
+          "best": "Johnny took Stefon Diggs, Ja'Marr Chase and Rhamondre Stevenson off Jacob's hands for Waddle, Judkins and Parker Washington. Waddle scored zero points for Jacob. Zero. Johnny came out +171.9, the most lopsided trade of the year.",
+          "worst": "Nine days later he sent Chase right back to Jacob for Parker Washington, who he had literally just traded away. Chase scored 130 for Jacob after that. He also gave Jacob Woody Marks for nothing at all, which isn't a trade so much as a donation.",
+          "verdict": "Trade of the Year winner, and the year's strangest follow-up. Most points in the league (1,805.7), lost in the semis, finished third."
+        },
+        "Gatlin Solomon": {
+          "best": "Week 1: Gatlin got Travis Kelce for Josh Jacobs, and Kelce gave him 183.3 starter points the rest of the way. +87.6. Then he took Swift, Evans and Montgomery from Britton for +79.2. Gatlin was the best trader in the league.",
+          "worst": "Bhayshul Tuten to Boston for Kyle Monangai. Monangai never scored a single point for him. -64.9.",
+          "verdict": "9-4, the 1 seed, and the league's sharpest trader. Then he went 0-2 in the playoffs and finished fourth. You can fleece the whole league and still get fleeced by December."
+        },
+        "Evan Manning": {
+          "none": "Evan made zero trades. He was also the 3 seed, scored 147.94 in his first playoff game, and lost it by 0.48 points. Less than half a point. One trade, Evan. A backup tight end. A kicker. A handshake deal for a handcuff. Anything. Instead he sat on his hands, Hayden made the same number of trades and won the whole thing, and Evan won the fifth place game. Josh's Big Allen, Evan's Big Regret.",
+          "verdict": "Undefeated on the trade market because he never showed up. 0.48 points will haunt this man."
+        },
+        "Josh West": {
+          "best": "His best trade of the year: Tre Tucker for Jeremiyah Love. Love gave him one start and 2.3 points. That still counts as a win, because Tucker got Jacob nothing. Josh won that trade by 2.3 points. That's his highlight.",
+          "worst": "Week 3 he sent Brock Purdy and Bucky Irving to Britton for Malik Nabers. Purdy alone scored 249.6 for Britton. -102.2. Then in Week 13 the manager whose team is literally named All You Need Is Love traded away Jordan Love, who put up 95.5 for Boston. You can't make this up.",
+          "verdict": "Five trades and four losses, -241.2 overall. That's the worst trade record in the league by a mile (Boston is next at -77.3). Somebody take his phone before the deadline next year."
+        },
+        "Boston Anderson": {
+          "best": "Week 13 he grabbed Jordan Love from Josh for Tuten and Mack Hollins, and Love gave him 95.5 starter points. +70.1. Taking Love away from the team named after Love is a power move.",
+          "worst": "Week 1, game one, he sent Travis Kelce to Gatlin for Josh Jacobs. Kelce scored 183.3 for Gatlin; Jacobs gave Boston 95.7. -87.6 before the season was a week old. Also, Boston traded away a player named Denzel Boston for Kenyon Sadiq, who scored zero points. He traded away his own name and got nothing for it.",
+          "verdict": "Five trades, 57 waiver adds (most in the league), finished seventh. He wasn't building a roster, he was refreshing one."
+        },
+        "Jacob West": {
+          "best": "Week 9: he got Ja'Marr Chase back from Johnny for Parker Washington, and Chase scored 130 for him. +73.8. His best trade of the year was buying back the guy he had just traded away.",
+          "worst": "Week 8: he sent Chase, Stefon Diggs and Rhamondre Stevenson to Johnny for Waddle, Judkins and Washington. Waddle scored zero points. -171.9, the most lopsided trade in the league this year. To be fair, Bucky Irving (152.8 for him) and Hockenson were real wins.",
+          "verdict": "Six trades, the most in the league, 4-9, finished tenth. Jacob traded like he was trying to win the league in the group chat. It didn't work in the standings."
+        },
+        "Nick Bouck": {
+          "best": "Kenyon Sadiq for Denzel Boston. Denzel gave him 62.8 starter points; Sadiq gave Boston nothing. +62.8.",
+          "worst": "Trey McBride to Josh for Jaylen Warren and Colston Loveland, and even that came out +12.5 for Nick. His worst trade was a win.",
+          "verdict": "Nick went 2-0 on the trade market and 3-10 on the field. He fleeced the league and still finished eighth. It's like winning the coin toss every week and losing every game."
+        },
+        "Jackson Anderson": {
+          "best": "His one and only trade: Bijan Robinson and Denzel Boston to Boston for Saquon, Jalen Hurts and Christian Watson. Watson scored 218.1 for him. +61.9.",
+          "worst": "See above. It's his best trade and his worst trade, and it was a win. Jackson is a perfect 1-0 in trades.",
+          "verdict": "Undefeated trader, 6-7, finished ninth. He made one good deal and called it a season. Trust the process, apparently."
+        }
+      },
+      "awards": [
+        [
+          "Trade of the Year",
+          "Johnny Mortensen: Diggs, Chase and Stevenson from Jacob (+171.9)"
+        ],
+        [
+          "Heist of the Year (runner-up)",
+          "Britton Anderson: Brock Purdy and Bucky Irving from Josh (+102.2)"
+        ],
+        [
+          "Best Trader",
+          "Gatlin Solomon: +101.9 across three deals"
+        ],
+        [
+          "Worst Trader",
+          "Josh West: -241.2 across five deals"
+        ],
+        [
+          "Most Trades",
+          "Jacob West: six, including buying back Ja'Marr Chase nine days after trading him away"
+        ],
+        [
+          "The Hayden Award for Doing Nothing",
+          "Hayden Anderson and Evan Manning: zero trades each. One won the title. One lost by 0.48."
+        ]
+      ],
+      "closing": "That's 2026. Hayden takes the trophy, Josh takes a long look in the mirror, and everyone else gets eight months to think about their offers. The trade market opens again in August. Hayden probably won't use it."
     }
   }
 }
