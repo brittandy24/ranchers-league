@@ -33,7 +33,8 @@ const data = await buildLeague({ leagueId, season, get, log: (m) => console.log(
 // Save every finished season so it never has to be fetched again
 let archived = false;
 for (const [yr, s] of Object.entries(data.seasons)) {
-  const done = Number(yr) < season || (!s.active && s.latestWeek >= s.finalWeek);
+  const lastGames = (s.matchups || []).filter((m) => m.w === s.finalWeek && m.a != null);
+  const done = Number(yr) < season || (!s.active && s.latestWeek >= s.finalWeek) || (lastGames.length > 0 && lastGames.every((m) => m.win !== 'UNDECIDED'));
   if (done && !archive.seasons[yr]) { archive.seasons[yr] = s; archived = true; console.log(`Archived season ${yr}`); }
 }
 if (archived) {

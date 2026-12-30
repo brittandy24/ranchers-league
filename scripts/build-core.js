@@ -30,7 +30,7 @@ async function buildLeague({ leagueId, season, get, log = () => {}, archive = nu
 
   for (const yr of years) {
     // Finished seasons are saved in archive.json (ESPN keeps past seasons private).
-    if (yr !== season && archive && archive.seasons && archive.seasons[yr]) {
+    if (archive && archive.seasons && archive.seasons[yr]) {
       log(`Season ${yr}: from archive`);
       out.seasons[yr] = archive.seasons[yr];
       Object.assign(out.managers, archive.managers || {});
@@ -122,7 +122,8 @@ async function buildSeason({ d, yr, base, get, out, log }) {
     }
     for (const tx of wd.transactions || []) {
       if (seenTx.has(tx.id)) continue;
-      if (!/TRADE/.test(tx.type || '') || tx.status !== 'EXECUTED') continue;
+      // ESPN omits the status of accepted trades for logged-out readers; declines/vetoes also say TRADE
+      if (!['TRADE_ACCEPT', 'TRADE_UPHOLD'].includes(tx.type) || ['CANCELED', 'FAILED', 'PENDING'].includes(tx.status)) continue;
       const items = (tx.items || []).filter((i) => i.type === 'TRADE').map((i) => [i.playerId, i.fromTeamId, i.toTeamId]);
       if (!items.length) continue;
       seenTx.add(tx.id);
